@@ -85,6 +85,9 @@ WORKDIR /opt/app-root/bin
 
 USER root
 
+# RHAI-22559: onboarding validation requires explicit PQ policy in the shipped stage.
+RUN update-crypto-policies --set DEFAULT:PQ --no-reload
+
 ARG LABEL_REGISTRY_PREFIX
 ARG LABEL_COMPONENT
 ARG RELEASE

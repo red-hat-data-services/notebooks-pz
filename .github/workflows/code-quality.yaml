@@ -177,6 +177,8 @@ jobs:
           # PR: compare to the PR base (fork PRs vs upstream main, not the fork default branch).
           # Push: compare to the previous tip of this branch (not origin/main on stable/rhoai-*).
           NOTEBOOKS_DOWNGRADE_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          # notebooks-pz default branch is rhoai-*; :main is not published until build-buildinputs runs.
+          BUILDINPUTS_IMAGE: ${{ github.repository == 'red-hat-data-services/notebooks-pz' && 'ghcr.io/opendatahub-io/notebooks/buildinputs:main' || '' }}
 
       - name: Upload pytest debug log
         if: ${{ always() && steps.static-tests.conclusion != 'skipped' }}
