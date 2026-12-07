@@ -85,6 +85,8 @@ WORKDIR /opt/app-root/bin
 
 USER root
 
+RUN update-crypto-policies --set DEFAULT:PQ --no-reload
+
 ARG LABEL_REGISTRY_PREFIX
 ARG LABEL_COMPONENT
 ARG RELEASE
