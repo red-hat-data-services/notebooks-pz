@@ -36,6 +36,8 @@ spec:
     value: "false"
   - name: dockerfile
     value: jupyter/pytorch-spyre/ubi9-python-3.12/Dockerfile.konflux.spyre
+  - name: build-args-file
+    value: jupyter/pytorch-spyre/ubi9-python-3.12/build-args/konflux.spyre.conf
   - name: path-context
     value: .
   - name: hermetic
@@ -50,6 +52,13 @@ spec:
   - name: build-platforms
     value:
     - linux/ppc64le
+  - name: prefetch-input
+    value:
+    - path: jupyter/pytorch-spyre/ubi9-python-3.12
+      type: pip
+      binary:
+        arch: "ppc64le"
+      requirements_files: [requirements.spyre.txt]
   pipelineRef:
     resolver: git
     params:
